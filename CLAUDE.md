@@ -20,6 +20,8 @@ Personal portfolio site built with **Astro 5** (static output, `output: 'static'
 - **Markdown / code blocks**: Astro's built-in syntax highlighter is disabled; `rehype-pretty-code` is used instead (see `options` in `astro.config.mjs`). Empty lines are preserved and highlighted lines get a `highlighted` class.
 - **Path alias**: `@/*` → `./src/*` (configured in `tsconfig.json`). Use `@/components/Foo.astro`, `@/utils/AppConfig`, etc. rather than relative paths.
 - **Site metadata**: centralized in `src/utils/AppConfig.ts` (title, description, author, locale). `src/layouts/Base.astro` is the single layout — pages compose section components inside it.
+- **Single-page site**: `src/pages/` contains only `index.astro`; the whole portfolio is one page assembled from section components in `src/components/` (`Hero`, `About`, `Experience`, `Projects`, `Skills`, `Contact`). Add content by editing/adding a section component and slotting it into `index.astro`, not by adding pages.
+- **Sitemap**: `@astrojs/sitemap` runs at build time and depends on `site: 'https://ddot.dev/'` in `astro.config.mjs` — don't remove `site` or sitemap output breaks.
 
 ### TypeScript
 
